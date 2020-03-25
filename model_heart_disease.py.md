@@ -16,7 +16,7 @@ class HeartDiseaseModel(ChPatModel):
             'mean_sbp',
             'total_cholesterol',  # нужно перевести из ммоль/л в мг/дл
             'fbs',  # нужно перевести из ммоль/л в мг/дл и проверить, что > 120
-            'resting_electrocardiographic',  # новый параметр
+            'resting_electrocardiography',  # новый параметр
             'maximum_heart_rate',  # новый параметр
             'stenocardia',  # перевод из Boolean в 0, 1
             'st_depression',  # новая перменная float
@@ -61,13 +61,21 @@ class HeartDiseaseModel(ChPatModel):
         }
 
         self.feature_translation = {
-            'total_cholesterol': lambda val: val / 0.02586,
-            'fbs': lambda val: val * 18 > 120
+            'total_cholesterol': self.translate_cholesterol,
+            'fbs': self.translate_fbs
         }
 
         self.result_name = 'states'
         self.dt_path = 'HeartDiseaseClassifier/dt_heart_disease.sav'
         self.heart_disease_model = pickle.load(open(self.dt_path, 'br'))
+
+    @staticmethod
+    def translate_cholesterol(value):
+        return value / 0.02586
+
+    @staticmethod
+    def translate_fbs(value):
+        return value * 18 > 120
 
     def check_applicability(self, patient_dict):
         return all(
