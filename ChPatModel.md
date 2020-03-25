@@ -9,7 +9,7 @@
 def __init__(self):
     self._model_description = 'Abstract model'
 ```
-В данном методе **обязательно **нужно переопределить переменную `self._model_description`
+В данном методе **обязательно ** нужно переопределить переменную `self._model_description`
 
 ### 2. Метод `def check_applicability(self, patient_dict)`
 
