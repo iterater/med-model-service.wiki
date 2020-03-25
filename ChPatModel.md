@@ -27,6 +27,6 @@ def apply(self, patient_dict):
     '''Apply and extend the dictionary for a patient (patient_dict).'''
     return patient_dict.copy()
 ```
-В данном методе выполняется предсказние для пациента и результат добавляется в словарь данных пациента `patient_dict`
+В данном методе выполняется предсказние для пациента и результат добавляется в словарь данных пациента `patient_dict` в одном из следующих [форматов](https://github.com/iterater/med-model-service/wiki/Формат-возвращаемого-значения).
 
 Пример написания новой модели на основе класса `ChPatModel` можно посмотреть [тут](https://github.com/iterater/med-model-service/wiki/Создание-новой-модели).
