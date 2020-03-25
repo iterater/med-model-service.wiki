@@ -1,6 +1,6 @@
 ## Класс ChPatModel
 
-Класс ChPatModel является базавым для всех моделей и содержит пять методов. 
+Класс [ChPatModel](https://github.com/iterater/med-model-service/blob/master/ch_pat_model.py) является базавым для всех моделей и содержит пять методов. 
 Новая модель должна расширять класс ChPatModel и переопределять следующие методы:
 
 ### 1. Метод `def __init__(self)`
